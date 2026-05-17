@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Job - Employer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; background: #f8f9fa; }</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/employer/dashboard">Employer Panel</a>
+        <a class="btn btn-outline-light btn-sm rounded-pill px-3" href="/employer/dashboard">Back to Dashboard</a>
+    </div>
+</nav>
+<div class="container mt-5" style="max-width: 800px;">
+    <div class="card shadow-sm border-0 rounded-4 p-4">
+        <h4 class="fw-bold mb-4">Edit Job: <span th:text="${job.title}" class="text-primary"></span></h4>
+        <form th:action="@{/employer/job/edit/{id}(id=${job.id})}" th:object="${job}" method="post">
+            <div class="mb-3">
+                <label class="form-label fw-bold text-muted small text-uppercase">Job Title</label>
+                <input type="text" th:field="*{title}" class="form-control bg-light" required>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold text-muted small text-uppercase">Category</label>
+                    <input type="text" th:field="*{category}" class="form-control bg-light" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold text-muted small text-uppercase">Location</label>
+                    <input type="text" th:field="*{location}" class="form-control bg-light" required>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold text-muted small text-uppercase">Salary</label>
+                    <input type="text" th:field="*{salary}" class="form-control bg-light" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold text-muted small text-uppercase">Skills Required</label>
+                    <input type="text" th:field="*{skillsRequired}" class="form-control bg-light" required>
+                </div>
+            </div>
+            <div class="mb-4">
+                <label class="form-label fw-bold text-muted small text-uppercase">Job Description</label>
+                <textarea th:field="*{description}" class="form-control bg-light" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 fw-bold py-2 rounded-pill shadow-sm">Save Changes</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
